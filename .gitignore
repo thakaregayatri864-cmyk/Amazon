@@ -1,0 +1,38 @@
+# =============================================
+# .gitignore — Amazon SDET Framework
+# =============================================
+
+# Maven build output
+target/
+*.class
+
+# Test reports (generated at runtime — don't commit)
+reports/extent/
+reports/screenshots/
+reports/logs/
+
+# IDE files
+.idea/
+*.iml
+.eclipse/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# WebDriverManager cache
+.wdm/
+
+# Environment secrets (NEVER commit)
+.env
+secrets.properties
+credentials.properties
+
+# Keep reports directory structure in Git
+!reports/.gitkeep
+!reports/screenshots/.gitkeep
+!reports/extent/.gitkeep
+!reports/logs/.gitkeep

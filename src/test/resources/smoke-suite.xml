@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    smoke-suite.xml
+    ===============
+    Runs only @Test(groups = "smoke") tests.
+    Used in CI/CD on every pull request for fast feedback (~3-5 min).
+
+    Interview Tip:
+      - thread-count="2" means 2 browsers run in parallel
+      - preserve-order="true" runs tests in declaration order
+      - parallel="methods" is the most common parallelism mode
+-->
+<suite name="Amazon Smoke Suite" verbose="1" thread-count="2" parallel="methods">
+
+    <listeners>
+        <listener class-name="com.amazon.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Smoke Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.amazon.tests.HomePageTest"/>
+            <class name="com.amazon.tests.SearchTest"/>
+            <class name="com.amazon.tests.ProductDetailTest"/>
+            <class name="com.amazon.tests.CartTest"/>
+            <class name="com.amazon.tests.SignInTest"/>
+        </classes>
+    </test>
+
+</suite>

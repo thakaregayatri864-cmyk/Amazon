@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    regression-suite.xml
+    ====================
+    Full regression suite — runs ALL test groups.
+    Runs in CI/CD on merge to main/release branches.
+
+    thread-count="3" = 3 parallel browser sessions
+    parallel="methods" = each @Test method runs in its own thread
+
+    Interview Tip: Always explain WHY you chose parallel="methods" vs
+    parallel="classes" — methods gives finer-grained parallelism,
+    classes is safer when tests in same class share state.
+-->
+<suite name="Amazon Regression Suite" verbose="1" thread-count="3" parallel="methods">
+
+    <listeners>
+        <listener class-name="com.amazon.listeners.TestListener"/>
+    </listeners>
+
+    <!-- Pass system properties to tests -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="env"     value="prod"/>
+
+    <test name="Home Page Tests" preserve-order="true">
+        <classes>
+            <class name="com.amazon.tests.HomePageTest"/>
+        </classes>
+    </test>
+
+    <test name="Search Tests" preserve-order="true">
+        <classes>
+            <class name="com.amazon.tests.SearchTest"/>
+        </classes>
+    </test>
+
+    <test name="Product Detail Tests" preserve-order="true">
+        <classes>
+            <class name="com.amazon.tests.ProductDetailTest"/>
+        </classes>
+    </test>
+
+    <test name="Cart Tests" preserve-order="true">
+        <classes>
+            <class name="com.amazon.tests.CartTest"/>
+        </classes>
+    </test>
+
+    <test name="Sign In Tests" preserve-order="true">
+        <classes>
+            <class name="com.amazon.tests.SignInTest"/>
+        </classes>
+    </test>
+
+</suite>
